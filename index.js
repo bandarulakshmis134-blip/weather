@@ -1,15 +1,15 @@
 import fetch from "node-fetch";
+//CLI WEATHER APPLICATION
 
-// Read city name from command-line arguments
 const city = process.argv[2];
 
-// Validate input
+
 if (!city) {
   console.error("Please provide a city name.");
   process.exit(1);
 }
 
-// Fetch latitude and longitude for the city
+
 async function getCityCoordinates(cityName) {
   const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}`;
 
@@ -31,7 +31,6 @@ async function getCityCoordinates(cityName) {
   };
 }
 
-// Fetch current weather using coordinates
 async function getWeather(latitude, longitude) {
   const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current_weather=true`;
 
@@ -44,7 +43,7 @@ async function getWeather(latitude, longitude) {
   return data.current_weather;
 }
 
-// Main function
+
 async function main() {
   try {
     const cityData = await getCityCoordinates(city);
